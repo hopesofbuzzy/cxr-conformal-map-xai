@@ -1,0 +1,59 @@
+{
+  "project": "cxr-conformal-xai",
+  "stage": "Week 4 - Robustness Checks, Patient Leakage Audit & CDSS Protocol",
+  "patient_leakage_audit": {
+    "calibration_total_patients": 946,
+    "test_total_patients": 770,
+    "overlapping_patients_calib_test": 209,
+    "patient_disjoint_calibration": {
+      "recalibrated_calib_size": 864,
+      "quantile_q_hat_disjoint": 0.7923,
+      "test_empirical_coverage": 0.9135,
+      "target_coverage_nominal": 0.9,
+      "average_set_size": 1.4152,
+      "effect_delta_area": -0.1148,
+      "effect_relative_pct": -19.09,
+      "spearman_rho": -0.3027,
+      "p_value": 4.38e-20
+    },
+    "patient_level_aggregation": {
+      "unique_test_patients": 770,
+      "patients_with_multiple_scans": 84,
+      "spearman_rho": -0.2867,
+      "p_value": 4.9e-16
+    },
+    "cluster_bootstrap_by_patient": {
+      "iterations": 2000,
+      "mean_delta_area": -0.1143,
+      "ci_95_percent": [
+        -0.1397,
+        -0.0871
+      ],
+      "conclusion": "Эффект сжатия внимания строго инвариантен к кластеризации пациентов"
+    }
+  },
+  "class_conditional_coverage_audit": {
+    "target_guarantee": 0.9,
+    "marginal_test_coverage": 0.914,
+    "class_normal": {
+      "n": 238,
+      "coverage": 0.9664
+    },
+    "class_bacterial": {
+      "n": 417,
+      "coverage": 0.9041
+    },
+    "class_viral": {
+      "n": 224,
+      "coverage": 0.875
+    },
+    "clinical_significance": "Вирусная пневмония демонстрирует умеренную недопокрытость, обусловленную рентгенологическим сходством с ранними бактериальными инфильтратами"
+  },
+  "clinical_triage_decision_audit": {
+    "total_test_cases": 879,
+    "singleton_predictions_count": 524,
+    "singleton_errors_count": 62,
+    "singleton_error_rate_pct": 11.83,
+    "recommendation": "Категорический запрет на полностью автоматическое утверждение диагноза; двухконтурный маршрут триажа"
+  }
+}

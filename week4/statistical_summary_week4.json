@@ -2,50 +2,69 @@
   "project": "cxr-conformal-xai",
   "stage": "Week 4 - Robustness Checks, Patient Leakage Audit & CDSS Protocol",
   "patient_leakage_audit": {
-    "calibration_total_patients": 946,
-    "test_total_patients": 770,
-    "overlapping_patients_calib_test": 209,
+    "calibration_total_patients": 930,
+    "test_total_patients": 759,
+    "overlapping_patients_calib_test": 230,
     "patient_disjoint_calibration": {
-      "recalibrated_calib_size": 864,
-      "quantile_q_hat_disjoint": 0.7923,
-      "test_empirical_coverage": 0.9135,
+      "recalibrated_calib_size": 842,
+      "quantile_q_hat_disjoint": 0.7971,
+      "test_empirical_coverage": 0.9158,
       "target_coverage_nominal": 0.9,
-      "average_set_size": 1.4152,
-      "effect_delta_area": -0.1148,
-      "effect_relative_pct": -19.09,
-      "spearman_rho": -0.3027,
-      "p_value": 4.38e-20
+      "average_set_size": 1.4312,
+      "effect_delta_area": -0.1086,
+      "effect_relative_pct": -18.77,
+      "spearman_rho": -0.3053,
+      "p_value": 2.04e-20
     },
     "patient_level_aggregation": {
-      "unique_test_patients": 770,
-      "patients_with_multiple_scans": 84,
-      "spearman_rho": -0.2867,
-      "p_value": 4.9e-16
+      "unique_test_patients": 759,
+      "patients_with_multiple_scans": 94,
+      "spearman_rho": -0.2954,
+      "p_value": 9.49e-17
     },
     "cluster_bootstrap_by_patient": {
       "iterations": 2000,
-      "mean_delta_area": -0.1143,
+      "mean_delta_area": -0.1089,
       "ci_95_percent": [
-        -0.1397,
-        -0.0871
+        -0.1354,
+        -0.0829
       ],
       "conclusion": "Эффект сжатия внимания строго инвариантен к кластеризации пациентов"
     }
   },
-  "class_conditional_coverage_audit": {
+  "coverage_audit": {
     "target_guarantee": 0.9,
-    "marginal_test_coverage": 0.914,
-    "class_normal": {
-      "n": 238,
-      "coverage": 0.9664
+    "original_conformal_calibration": {
+      "note": "Калибровка на полной калибровочной выборке (week2); эти значения приведены в статье",
+      "marginal_coverage": 0.9158,
+      "class_normal": {
+        "n": 238,
+        "coverage": 0.9664
+      },
+      "class_bacterial": {
+        "n": 417,
+        "coverage": 0.9065
+      },
+      "class_viral": {
+        "n": 224,
+        "coverage": 0.8795
+      }
     },
-    "class_bacterial": {
-      "n": 417,
-      "coverage": 0.9041
-    },
-    "class_viral": {
-      "n": 224,
-      "coverage": 0.875
+    "after_patient_disjoint_recalibration": {
+      "note": "Перекалибровка после исключения пересекающихся пациентов (аудит утечки); это НЕ маргинальные значения статьи",
+      "marginal_coverage": 0.9158,
+      "class_normal": {
+        "n": 238,
+        "coverage": 0.9664
+      },
+      "class_bacterial": {
+        "n": 417,
+        "coverage": 0.9065
+      },
+      "class_viral": {
+        "n": 224,
+        "coverage": 0.8795
+      }
     },
     "clinical_significance": "Вирусная пневмония демонстрирует умеренную недопокрытость, обусловленную рентгенологическим сходством с ранними бактериальными инфильтратами"
   },

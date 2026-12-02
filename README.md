@@ -40,7 +40,7 @@ ResNet-18 (transfer learning) на датасете Chest X-Ray Images (Pneumoni
 | 7 | `week3/03_02_statistical_analysis.ipynb` | `week3/statistical_summary_week3.json`, figure 1–4 |
 | 8 | `week4/04_01_robustness_and_patient_leakage.ipynb` | `week4/statistical_summary_week4.json`, figure 5 |
 
-Зависимости: `local_colab_dependencies.ipynb` (или `pip install numpy pandas scipy seaborn matplotlib pillow opencv-python torch torchvision pytorch-grad-cam safetensors tqdm`).
+Зависимости: `local_colab_dependencies.ipynb` и `requirements.txt`.
 
 ## Методологические заметки
 

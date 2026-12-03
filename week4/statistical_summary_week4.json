@@ -19,8 +19,8 @@
     "patient_level_aggregation": {
       "unique_test_patients": 759,
       "patients_with_multiple_scans": 94,
-      "spearman_rho": -0.2954,
-      "p_value": 9.49e-17
+      "spearman_rho": -0.2953,
+      "p_value": 9.62e-17
     },
     "cluster_bootstrap_by_patient": {
       "iterations": 2000,
